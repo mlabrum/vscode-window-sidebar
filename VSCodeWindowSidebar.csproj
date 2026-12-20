@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<AssemblyName>VSCodeWindowSidebar</AssemblyName>
+		<RootNamespace>VSCodeWindowSidebar</RootNamespace>
+		<StartupObject>VSCodeWindowSidebar.Program</StartupObject>
+	</PropertyGroup>
+
+	<!-- Program.Main is the entry point (it needs to handle hook mode before WPF starts), so App.xaml must not generate one. -->
+	<ItemGroup>
+		<ApplicationDefinition Remove="App.xaml" />
+		<Page Include="App.xaml" />
+	</ItemGroup>
+
+</Project>
